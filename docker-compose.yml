@@ -1,0 +1,34 @@
+# Ollama (GPU) + API. First run:
+#   docker compose up -d
+#   docker compose exec ollama ollama pull gemma4:26b
+services:
+  ollama:
+    image: ollama/ollama:latest
+    restart: unless-stopped
+    environment:
+      OLLAMA_NUM_PARALLEL: "4"
+      OLLAMA_KEEP_ALIVE: "30m"
+    volumes:
+      - ollama_models:/root/.ollama
+    # Remove this block if the machine has no NVIDIA GPU.
+    deploy:
+      resources:
+        reservations:
+          devices:
+            - driver: nvidia
+              count: all
+              capabilities: [gpu]
+
+  api:
+    build: .
+    restart: unless-stopped
+    env_file: .env
+    environment:
+      OLLAMA_HOST: http://ollama:11434
+    ports:
+      - "${PORT:-8000}:${PORT:-8000}"
+    depends_on:
+      - ollama
+
+volumes:
+  ollama_models:
