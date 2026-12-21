@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # Sikkim Address Parser API
 
 A REST API that splits free-text Sikkim postal addresses into 24 structured fields (plus `unassigned`). It uses Gemma 4 26B served by Ollama.
@@ -88,3 +89,6 @@ pytest -q
 ```
 
 The tests use a fake Ollama, so they need no GPU or model.
+=======
+# sikkim_address_parser
+>>>>>>> c9aa9540bfcbea40c81f559172eb39f13dca669c
