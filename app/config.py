@@ -37,7 +37,7 @@ class Settings(BaseSettings):
 
     # --- Ollama / model ---
     ollama_host: str = "http://localhost:11434"
-    ollama_model: str = "gemma4:26b"
+    ollama_model: str = "llama3.1:8b"
     ollama_think: bool = False
     ollama_temperature: float = Field(0.0, ge=0.0, le=2.0)
     ollama_num_ctx: int = Field(4096, ge=512)

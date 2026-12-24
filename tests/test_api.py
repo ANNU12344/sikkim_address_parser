@@ -163,3 +163,11 @@ def test_ready():
     with client:
         r = client.get("/health/ready")
     assert r.status_code == 200 and r.json()["status"] == "ok"
+
+
+def test_unknown_route_uses_error_envelope():
+    client, _ = client_for([chat_ok(MODEL_OUTPUT)])
+    with client:
+        r = client.post("/parse", json={"address": ADDRESS})
+    assert r.status_code == 404
+    assert r.json()["error"]["code"] == "not_found"
